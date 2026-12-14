@@ -64,7 +64,8 @@ const waybillResult = document.getElementById("waybillResult");
 const rtoBtn = document.getElementById("rtoBtn");
 const dtoBtn = document.getElementById("dtoBtn");
 
-let labelMode = "DTO";
+let labelMode = "RTO";
+const DTO_ACCESS_PASSWORD = "taffu09";
 const autoScrollEnabled = true;
 
 uploadBtn.addEventListener("click", () => excelInput.click());
@@ -115,7 +116,18 @@ function setLabelMode(mode) {
 }
 
 rtoBtn.addEventListener("click", () => setLabelMode("RTO"));
-dtoBtn.addEventListener("click", () => setLabelMode("DTO"));
+dtoBtn.addEventListener("click", () => {
+  const enteredPassword = window.prompt("DTO mode is password protected. Enter password to continue:");
+  if (enteredPassword === null) return;
+  if (enteredPassword !== DTO_ACCESS_PASSWORD) {
+    window.alert("Incorrect password. DTO mode remains locked.");
+    return;
+  }
+  setLabelMode("DTO");
+});
+
+// RTO is the default mode every time the app loads.
+setLabelMode("RTO");
 
 function normalizeWaybill(valueText) {
   return String(valueText || "")
